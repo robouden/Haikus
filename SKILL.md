@@ -100,7 +100,19 @@ Source: [Tsue no Nokoru Basho - Kawagita corrections.md](<Tsue no Nokoru Basho -
 
 23. **Allow long free-rhythm versions when the poem is a story.** For #4 (golden sugi) and #5/#6 (multi-line, 7-7-5-style) he dropped strict 5-7 ("I did not pay close attention to the traditional rhythm"). Offer a looser variant when a strict cut would lose the idea. Also: connotation of an image matters ("brown shirt" reads as tedious, gloomy everyday life to a Japanese reader), so flag such nuances. Small particle swaps are legitimate edits (橙や → 橙の; 手に抱く → 胸に抱く).
 
+24. **Concessive turn with a social undertone.** Let a plain image carry an unstated worry: 豊の秋 過疎化の進む 里なれど (a bountiful autumn, though the village empties). Celebrate, then turn on なれど; never explain the sadness.
+
+25. **Close a sequence with a simile that lifts the last detail.** 宝珠のごとし 芋の露: the final farm detail becomes quietly sacred. Technical/kango words (無農薬, 追肥, 過疎化) are welcome in the sequence when exact.
+
 Note: rule 5 (opening や) is not absolute: he replaced 橙や with 橙の when the colour simply modifies the hat and a cut would split the image.
+
+26. **Verb, not noun, before ごとに.** 笑みごとに → 笑むごとに (笑み = noun, 笑む = verb). Attach ごとに to the verb form.
+
+27. **Conjugate classical verbs fully, in historical kana.** あふれる花に → あふるる花に (連体形), 心おぼれる → 心はおぼる (終止形, with は). Modern あふれる/おぼれる vs classical あふるる/おぼる: pick one register per poem (see 18).
+
+28. **Make the weather/setting concrete and literary.** 石に塩 → 岩礁に潮満つる夕べ; 波紋ひとつ → さざ波; 彼方の岸 → 向う岸 / 対岸; "without wind or rain" → 風もなく雨も降らぬに (literary negative ぬ).
+
+29. **Free verse is a valid result; say so.** For *The Other Shore* he wrote: it does not follow the traditional 5-7-5-7-7 form; translating into free verse "captures the true essence of the original." Likewise admit when a phrase can't be fitted into tanka. Label it as free verse (see 23).
 
 ## Things to watch
 

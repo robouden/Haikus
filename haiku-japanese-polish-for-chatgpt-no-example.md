@@ -68,6 +68,18 @@ The mora-counting rules and both full sets of Kawagita-san's before/after exampl
 
 25. **Story-like poems may go long and free-rhythm** ("I did not pay close attention to the traditional five-seven rhythm"). Flag connotations a Japanese reader would feel (茶のシャツ = tedious, gloomy daily life). Small particle swaps are valid edits (橙や → 橙の, 手に → 胸に); an opening や is not mandatory.
 
+26. **Concessive turn with a social undertone.** Let a plain image carry an unstated worry: 豊の秋 過疎化の進む 里なれど (a bountiful autumn, though the village empties). Celebrate, then turn on なれど; never explain the sadness.
+
+27. **Close a sequence with a simile that lifts the last detail.** 宝珠のごとし 芋の露: the final farm detail becomes quietly sacred. Technical/kango words (無農薬, 追肥, 過疎化) are welcome in the sequence when exact.
+
+28. **Verb, not noun, before ごとに.** 笑みごとに → 笑むごとに (笑み = noun, 笑む = verb). Attach ごとに to the verb form.
+
+29. **Conjugate classical verbs fully, in historical kana.** あふれる花に → あふるる花に (連体形), 心おぼれる → 心はおぼる (終止形, with は). Modern あふれる/おぼれる vs classical あふるる/おぼる: pick one register per poem (see 20).
+
+30. **Make the weather/setting concrete and literary.** 石に塩 → 岩礁に潮満つる夕べ; 波紋ひとつ → さざ波; 彼方の岸 → 向う岸 / 対岸; "without wind or rain" → 風もなく雨も降らぬに (literary negative ぬ).
+
+31. **Free verse is a valid result; say so.** For *The Other Shore* he wrote: it does not follow the traditional 5-7-5-7-7 form; translating into free verse "captures the true essence of the original." Likewise admit when a phrase can't be fitted into tanka. Label it as free verse (see 25).
+
 ## Workflow
 
 1. Read the source haiku (English/Dutch/Japanese). Identify the core image, the turn/cut, and any implied season.

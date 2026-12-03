@@ -28,7 +28,7 @@
       }
       .container {
         display: flex;
-        gap: 20px;
+        gap: 0;
         flex: 1;
         min-height: 0;
       }
@@ -40,6 +40,21 @@
         box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
         display: flex;
         flex-direction: column;
+      }
+      #divider {
+        flex: 0 0 20px;
+        cursor: col-resize;
+        background: #ddd;
+        background-clip: content-box;
+        padding: 0 8px;
+      }
+      #divider:hover,
+      #divider.dragging {
+        background-color: #0066cc;
+      }
+      body.resizing {
+        cursor: col-resize;
+        user-select: none;
       }
       textarea {
         width: 100%;
@@ -81,7 +96,7 @@
       /* Native Ruby Rules to ensure Furigana is on the RIGHT side and aligned TOP */
       .vertical-preview ruby {
         ruby-position: over; /* Places furigana on the RIGHT side in vertical-rl */
-        ruby-align: start; /* Top-aligns furigana with the character */
+        ruby-align: center;
       }
 
       .vertical-preview rt {
@@ -98,20 +113,46 @@
 
     <div class="container">
       <!-- Input Panel -->
-      <div class="panel">
+      <div class="panel" id="inputPanel" style="flex: 0 0 30%">
         <h3>Type Markdown Syntax:</h3>
         <textarea id="inputText" placeholder="Type using 漢字《ふりがな》...">宵《よい》の金星《きんせい》
 山の魂《たましい》へ
 笑《え》み寄《よ》り添《そ》う</textarea>
       </div>
 
+      <div id="divider" title="Drag to resize"></div>
+
       <!-- Output Panel -->
-      <div class="panel">
+      <div class="panel" style="min-width: 0">
         <h3>Vertical Output:</h3>
         <div id="outputText" class="vertical-preview"><ruby>宵<rt>よい</rt></ruby><ruby>の<rt>きん</rt></ruby><ruby>金<rt>せい</rt></ruby><ruby>星<rt></rt></ruby><br><ruby>山<rt>たま</rt></ruby><ruby>の<rt>しい</rt></ruby><ruby>魂<rt></rt></ruby>へ<br><ruby>笑<rt>え</rt></ruby><ruby>み<rt>よ</rt></ruby><ruby>寄<rt></rt></ruby><ruby>り<rt>そ</rt></ruby><ruby>添<rt></rt></ruby>う</div>
       </div>
     </div>
 
+    <script>
+      (function () {
+        const div = document.getElementById("divider");
+        const panel = document.getElementById("inputPanel");
+        const box = div.parentElement;
+        div.addEventListener("pointerdown", (e) => {
+          div.setPointerCapture(e.pointerId);
+          div.classList.add("dragging");
+          document.body.classList.add("resizing");
+        });
+        div.addEventListener("pointermove", (e) => {
+          if (!div.hasPointerCapture(e.pointerId)) return;
+          const r = box.getBoundingClientRect();
+          const w = Math.min(Math.max(e.clientX - r.left - 10, 120), r.width - 150);
+          panel.style.flex = "0 0 " + w + "px";
+        });
+        const end = (e) => {
+          div.classList.remove("dragging");
+          document.body.classList.remove("resizing");
+        };
+        div.addEventListener("pointerup", end);
+        div.addEventListener("pointercancel", end);
+      })();
+    </script>
     <script>
       /**
        * Splits readings across individual Kanji to force exact top alignment
@@ -119,44 +160,24 @@
       function parseFurigana(text) {
         if (!text) return "";
 
-        // Match patterns like 宵《よい》 or 金星《きんせい》
-        const pattern = /([^\s《》{}]+)《([^》]+)》|\{([^|}]+)\|([^}]+)\}/g;
+        // Base = only the run of kanji directly before 《》 (kana before it stays plain)
+        const pattern = /([\u4E00-\u9FFF\u3400-\u4DBF々〆ヶ]+)《([^》]+)》|\{([^|}]+)\|([^}]+)\}/g;
 
         return text
           .replace(pattern, (match, k1, f1, k2, f2) => {
             const kanjiStr = k1 || k2;
             const furiStr = f1 || f2;
 
-            // Case A: User explicitly split using pipes (e.g., 金星《きん|せい》)
+            // Explicit per-kanji split with pipes: 金星《きん|せい》
             if (furiStr.includes("|")) {
               const furiParts = furiStr.split("|");
-              const kanjiParts = Array.from(kanjiStr);
-              return kanjiParts
-                .map(
-                  (k, i) => `<ruby>${k}<rt>${furiParts[i] || ""}</rt></ruby>`,
-                )
+              return Array.from(kanjiStr)
+                .map((k, i) => `<ruby>${k}<rt>${furiParts[i] || ""}</rt></ruby>`)
                 .join("");
             }
 
-            const kanjiChars = Array.from(kanjiStr);
-
-            // Case B: Single Kanji character -> 1-to-1 match
-            if (kanjiChars.length === 1) {
-              return `<ruby>${kanjiStr}<rt>${furiStr}</rt></ruby>`;
-            }
-
-            // Case C: Multi-Kanji word -> auto-estimate split (e.g. 金星 -> きん / せい)
-            // Evenly splits readings across characters so each Kanji gets its exact reading top-aligned
-            const totalFuriLen = furiStr.length;
-            const chunkLen = Math.ceil(totalFuriLen / kanjiChars.length);
-
-            let resultHtml = "";
-            for (let i = 0; i < kanjiChars.length; i++) {
-              const charFuri = furiStr.substr(i * chunkLen, chunkLen);
-              resultHtml += `<ruby>${kanjiChars[i]}<rt>${charFuri}</rt></ruby>`;
-            }
-
-            return resultHtml;
+            // Otherwise one group ruby: reading is centered over the whole word
+            return `<ruby>${kanjiStr}<rt>${furiStr}</rt></ruby>`;
           })
           .replace(/\n/g, "<br>");
       }
